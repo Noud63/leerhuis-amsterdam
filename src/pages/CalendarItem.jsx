@@ -15,6 +15,7 @@ import {
 } from "react-share";
 import BackButton from "../components/BackButton";
 import SectionTitle from "../components/SectionTitle";
+import DayAndDates from "../components/DayAndDates";
 
 const CalendarItem = () => {
   const currentUrl = window.location.href;
@@ -140,40 +141,10 @@ const CalendarItem = () => {
                 <div className="font-bold">Datum :</div>
                 <div className="w-full flex flex-col flex-wrap gap-1">
                   <div className="w-full flex flex-row flex-wrap gap-1">
-                    {item.date.day && <span>{item.date.day}:</span>}
-                    {item.date.dates.map((date, index) => (
-                      <span key={index}>
-                        {isDate ? (
-                          <span>
-                            {new Date(date).toLocaleDateString("nl-NL", {
-                              month: "long",
-                              day: "numeric",
-                            })}
-                            {index < item.date.dates.length - 1 && ","}
-                          </span>
-                        ) : (
-                          <span>{date}</span>
-                        )}
-                      </span>
-                    ))}
-                    </div>
-                  <div className="w-full flex flex-row flex-wrap gap-1">  
-                    {item.date2?.day && <span>{item.date2.day}:</span>}
-                    {item.date2?.dates.map((date, index) => (
-                      <span key={index}>
-                        {isDate ? (
-                          <span>  
-                            {new Date(date).toLocaleDateString("nl-NL", {
-                              month: "long",
-                              day: "numeric",
-                            })}
-                            {index < item.date2.dates.length - 1 && ","}
-                          </span>
-                        ) : (
-                          <span>{date}</span>
-                        )}
-                      </span>
-                    ))}
+                    <DayAndDates itemDate={item.date} isDate={isDate} />
+                  </div>
+                  <div className="w-full flex flex-row flex-wrap gap-1">
+                    <DayAndDates itemDate={item.date2} isDate={isDate} />
                   </div>
                 </div>
               </div>
@@ -182,7 +153,16 @@ const CalendarItem = () => {
                 {" "}
                 <span className="font-bold">Tijd :</span>
                 <br />
-                {!item.time ? item.time2 : item.time}
+                <div>
+                  <div>
+                    {!item?.date2?.day ?  "" : <span>{item.date.day}:</span>}
+                    {!item.time ? item.time2 : item.time}
+                  </div>
+                  <div>
+                    {item?.date2?.day && <span>{item.date2.day}:</span>}{" "}
+                    {item?.time3  && <span>{item.time3}</span>}
+                  </div>
+                </div>
               </div>
               <div className="w-full px-4">
                 <span className="font-bold">Beschrijving : </span>
