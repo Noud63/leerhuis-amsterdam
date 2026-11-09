@@ -1,4 +1,4 @@
-const dayAndDates = ({ itemDate, isDate }) => {
+const DayAndDates = ({ itemDate, isDate }) => {
   return (
     <>
       {itemDate?.day && <span>{itemDate.day}:</span>}
@@ -21,4 +21,4 @@ const dayAndDates = ({ itemDate, isDate }) => {
   );
 };
 
-export default dayAndDates;
+export default DayAndDates;
