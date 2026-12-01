@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 import SectionTitle from "../components/SectionTitle";
 import { useParams } from "react-router-dom";
 import reports from "../reports.json";
-import {Link}  from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Verslag = () => {
   const url = useLocation().pathname;
@@ -12,7 +12,7 @@ const Verslag = () => {
 
   const report = reports.reports.find((report) => report.id === id);
 
-  console.log(report);
+  console.log("Report",report);
   return (
     <div className="w-full min-h-screen pt-[180px] px-8 max-xxsm:px-2 mb-32 max-xxsm:pt-[170px]">
       <div className="w-full max-w-[900px] mx-auto ">
@@ -59,26 +59,27 @@ const Verslag = () => {
               <p>{paragraph?.alinea5}</p>
             </div>
             <div>
+              <h3 className="font-semibold">{paragraph?.header6}</h3>
+              <p>{paragraph?.alinea6}</p>
+            </div>
+            <div>
+              <h3 className="font-semibold">{paragraph?.header7}</h3>
               <p>{paragraph?.alinea7}</p>
             </div>
             <div>
-              <p className="whitespace-pre-line">
-                {paragraph?.alinea8}
-               
-              </p>
+              <p className="whitespace-pre-line">{paragraph?.alinea8}</p>
             </div>
           </div>
-          
         ))}
-        <Link
-                  to={report?.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline italic"
-                >
-                  {" "}
-                  AI en de groene scheppingsvisie van Hildegard van Bingen
-                </Link>
+        {report.link && <Link
+          to={report?.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline italic"
+        >
+          {" "}
+          AI en de groene scheppingsvisie van Hildegard van Bingen
+        </Link>}
       </div>
       <BackButton url={url} />
     </div>
