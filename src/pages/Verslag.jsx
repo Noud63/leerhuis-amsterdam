@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import SectionTitle from "../components/SectionTitle";
 import { useParams } from "react-router-dom";
 import reports from "../reports.json";
+import {Link}  from "react-router-dom";
 
 const Verslag = () => {
   const url = useLocation().pathname;
@@ -38,30 +39,46 @@ const Verslag = () => {
           <div key={index} className="text-lg max-xxxsm:text-base">
             <div className="font-semibold ">{paragraph.intro}</div>
             <div className="mb-4">
-              <h3 className="font-semibold">{paragraph?.header}</h3>
-              <p>{paragraph?.alinea1}</p>
-              </div>
-            <div>
               <h3 className="font-semibold">{paragraph?.header1}</h3>
-              <p>{paragraph?.alinea2}</p>
+              <p>{paragraph?.alinea1}</p>
             </div>
             <div>
               <h3 className="font-semibold">{paragraph?.header2}</h3>
-              <p>{paragraph?.alinea3}</p>
+              <p>{paragraph?.alinea2}</p>
             </div>
             <div>
               <h3 className="font-semibold">{paragraph?.header3}</h3>
+              <p>{paragraph?.alinea3}</p>
+            </div>
+            <div>
+              <h3 className="font-semibold">{paragraph?.header4}</h3>
               <p>{paragraph?.alinea4}</p>
             </div>
             <div>
               <h3 className="font-semibold">{paragraph?.header5}</h3>
-              <p>{paragraph?.alinea6}</p>
+              <p>{paragraph?.alinea5}</p>
             </div>
             <div>
               <p>{paragraph?.alinea7}</p>
             </div>
+            <div>
+              <p className="whitespace-pre-line">
+                {paragraph?.alinea8}
+               
+              </p>
+            </div>
           </div>
+          
         ))}
+        <Link
+                  to={report?.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline italic"
+                >
+                  {" "}
+                  AI en de groene scheppingsvisie van Hildegard van Bingen
+                </Link>
       </div>
       <BackButton url={url} />
     </div>
