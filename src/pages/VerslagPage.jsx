@@ -16,12 +16,12 @@ const VerslagPage = () => {
         </span>
       </div>
 
-      <div className="flex flex-col flex-wrap justify-start gap-4">
+      <div className="flex flex-col flex-wrap justify-start gap-4 ">
         {reports.reports?.map((report) => (
           <div key={report.id} className="">
             <Link
               to={`verslag/${report.id}`}
-              className="w-full flex justify-center max-w-[480px] font-semibold border border-black py-2 bg-white rounded-lg shadow-md cursor-pointer px-3"
+              className="w-full flex justify-center max-w-[480px] max-lg:max-w-full font-semibold border border-black py-2 bg-white rounded-lg shadow-md cursor-pointer px-3"
               key={report.id}
             >
               {report.date} : {report.title}
