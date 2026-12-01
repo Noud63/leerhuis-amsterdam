@@ -18,7 +18,7 @@ const Verslag = () => {
         <SectionTitle className="w-full max-w-[900px] text-lg max-xxmd:text-md flex tracking-wide mb-2 py-1 px-4">
           {report.reporttitle}
         </SectionTitle>
-        
+
         <img
           src={`/images/${report.image}`}
           alt=""
@@ -26,33 +26,39 @@ const Verslag = () => {
           loading="lazy"
         />
 
-        <div className="mb-4 italic max-xxxsm:text-sm max-xxxsm:mb-2">{report.subtitle}</div>
+        <div className="mb-4 italic max-xxxsm:text-sm max-xxxsm:mb-2">
+          {report.subtitle}
+        </div>
 
-       <div className="font-semibold text-lg mb-4 max-xxxsm:text-base">{report.intro}</div>
+        <div className="font-semibold text-lg mb-4 max-xxxsm:text-base">
+          {report.intro}
+        </div>
 
         {report.paragraphs.map((paragraph, index) => (
           <div key={index} className="text-lg max-xxxsm:text-base">
             <div className="font-semibold ">{paragraph.intro}</div>
-            <div className="mb-4">{paragraph.alinea1}</div>
+            <div className="mb-4">
+              <h3 className="font-semibold">{paragraph?.header}</h3>
+              <p>{paragraph?.alinea1}</p>
+              </div>
             <div>
-              <h3 className="font-semibold">{paragraph.header1}</h3>
-              <p>{paragraph.alinea2}</p>
+              <h3 className="font-semibold">{paragraph?.header1}</h3>
+              <p>{paragraph?.alinea2}</p>
             </div>
             <div>
-              <h3 className="font-semibold">{paragraph.header2}</h3>
-              <p>{paragraph.alinea3}</p>
+              <h3 className="font-semibold">{paragraph?.header2}</h3>
+              <p>{paragraph?.alinea3}</p>
             </div>
             <div>
-              <h3 className="font-semibold">{paragraph.header3}</h3>
-              <p>{paragraph.alinea4}</p>
+              <h3 className="font-semibold">{paragraph?.header3}</h3>
+              <p>{paragraph?.alinea4}</p>
             </div>
             <div>
-              <h3 className="font-semibold">{paragraph.header4}</h3>
-              <p>{paragraph.alinea5}</p>
+              <h3 className="font-semibold">{paragraph?.header5}</h3>
+              <p>{paragraph?.alinea6}</p>
             </div>
             <div>
-              <h3 className="font-semibold">{paragraph.header5}</h3>
-              <p>{paragraph.alinea6}</p>
+              <p>{paragraph?.alinea7}</p>
             </div>
           </div>
         ))}
