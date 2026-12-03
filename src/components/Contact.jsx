@@ -37,13 +37,13 @@ const Contact = () => {
             <div className="flex flex-col gap-1 mt-2 ">
              <span className="">Bel naar: 06 10325127</span>
             <span className="">Mail naar: leerhuisamsterdam@gmail.com</span>
-            <span className="mb-2">Of klik op onderstaande link:</span>
+            <span className="mb-2">Of klik op onderstaande knop:</span>
             </div>
            
-            <Link to="/contactform" className="mt-12 max-xxl:mt-4">
+            <Link to="/contactform" className="mt-2">
               <button
                 type="button"
-                className="btn w-[150px] rounded-full justify-center items-center text-[#000] border-2 border-black gap-2 pb-1 leading-8 pt-1 text-md font-semibold"
+                className="btn w-[150px] rounded-full justify-center items-center text-white border-2 bg-gradient-to-r from-red-950 via-yellow-700 to-red-950 gap-2 pb-1 leading-8 pt-1 tracking-wider text-md font-semibold"
               >
                 Mail ons
               </button>
