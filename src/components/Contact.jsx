@@ -35,7 +35,6 @@ const Contact = () => {
               
             </span>
             <div className="flex flex-col gap-1 mt-2 ">
-             <span className="">Bel naar: 06 10325127</span>
             <span className="">Mail naar: leerhuisamsterdam@gmail.com</span>
             <span className="mb-2">Of klik op onderstaande knop:</span>
             </div>

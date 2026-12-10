@@ -1,9 +1,7 @@
 import React from 'react'
 import globe from "../assets/images/globe2.png";
-import { Link } from "react-router-dom";
 import BackButton from "../components/BackButton";
 import { useLocation } from "react-router-dom";
-import Inmemoriam from "../components/Inmemoriam_wv";
 import SectionTitle from "../components/SectionTitle";
 
 const Overons = () => {
@@ -117,13 +115,14 @@ const Overons = () => {
                       <li>Tiers Bakker</li>
                       <li>Sandra Bos</li>
                       <li>Corinne Egberts</li>
+                      <li>Jolly Kerkstra</li>
                       <li>Gerben van Manen</li>
                       <li>Anneke Nolet</li>
-                      <li>Greteke de Vries</li>
+                      
                     </ul>
                   </div>
 
-                  <Inmemoriam />
+           
                 </div>
 
                 <div className="">
