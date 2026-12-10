@@ -5,9 +5,8 @@ import { useLocation } from "react-router-dom";
 import BackButton from "./BackButton";
 
 const Contact = () => {
+  const url = useLocation().pathname;
 
-     const url = useLocation().pathname;
-     
   return (
     <div className="w-full h-auto flex flex-col px-8 text-black max-xxsm:px-2">
       <div className="w-full flex gap-2 mb-6 border-b border-black pb-2 pt-10 max-xxsm:pt-8">
@@ -32,13 +31,12 @@ const Contact = () => {
             <span className="text-lg font-semibold border-b border-black max-w-[600px] max-xxl:max-w-full">
               Heeft u vragen, zijn dingen niet helemaal duidelijk of heeft u een
               voorstel?
-              
             </span>
             <div className="flex flex-col gap-1 mt-2 ">
-            <span className="">Mail naar: leerhuisamsterdam@gmail.com</span>
-            <span className="mb-2">Of klik op onderstaande knop:</span>
+              <span className="">Mail naar: leerhuisamsterdam@gmail.com</span>
+              <span className="mb-2">Of klik op onderstaande knop:</span>
             </div>
-           
+
             <Link to="/contactform" className="mt-2">
               <button
                 type="button"
